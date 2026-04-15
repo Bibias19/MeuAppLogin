@@ -1,44 +1,40 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from "react";
+import { useState } from "react";
+import { SafeAreaView, StyleSheet } from "react-native";
+import Login from "./Login";
+import Cadastro from "./Cadastro";
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [telaAtual, setTelaAtual] = useState<'login' | 'cadastro'>('login');
+  const [ultimoUsuario, setUltimoUsuario] = useState<string>('');
+
+  const irParaCadastro = () => {
+    setTelaAtual('cadastro');
+  };
+
+  // CORRIGIDO: Agora aceita parâmetro opcional
+  const voltarParaLogin = (nome?: string) => {
+    if (nome) {
+      setUltimoUsuario(nome);
+    }
+    setTelaAtual('login');
+  };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <SafeAreaView style={styles.container}>
+      {telaAtual === 'login' ? (
+        <Login irParaCadastro={irParaCadastro} ultimoUsuario={ultimoUsuario} />
+      ) : (
+        <Cadastro voltarParaLogin={voltarParaLogin} />
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F3E8FF',
   },
 });
 
